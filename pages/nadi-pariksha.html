@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self Nadi Pariksha</title>
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* Container */
+      .container {
+        max-width: 450px;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        border-top: 5px solid #3498db;
+      }
+
+      h2 {
+        font-size: 24px;
+        color: #2c3e50;
+        margin-bottom: 12px;
+      }
+
+      p {
+        color: #555;
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      /* Instructions Section */
+      .instructions {
+        background: #ecf0f1;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: left;
+      }
+
+      .instructions h3 {
+        font-size: 18px;
+        color: #2c3e50;
+        margin-bottom: 8px;
+      }
+
+      .instructions ul {
+        padding-left: 20px;
+        font-size: 15px;
+      }
+
+      .instructions ul li {
+        margin-bottom: 8px;
+        list-style: none;
+        display: flex;
+        align-items: center;
+      }
+
+      .instructions ul li::before {
+        content: "✔️";
+        margin-right: 10px;
+        color: #3498db;
+      }
+
+      /* Inputs & Buttons */
+      select,
+      input,
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+        background: #f8f9fa;
+      }
+
+      select:focus,
+      input:focus {
+        border: 1px solid #3498db;
+        background: white;
+      }
+
+      button {
+        background: #3498db;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+      }
+
+      button:hover {
+        background: #2980b9;
+        transform: scale(1.05);
+      }
+
+      /* Result Box */
+      #result {
+        font-size: 16px;
+        font-weight: bold;
+        text-align: left;
+        margin-top: 20px;
+        background: #e9f7ef;
+        padding: 15px;
+        border-radius: 8px;
+        display: none;
+      }
+
+      /* Ayurvedic Recommendations */
+      .recommendations {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 15px;
+        background: #fdf2e9;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .recommendations h4 {
+        color: #d35400;
+        margin-bottom: 8px;
+      }
+
+      .recommendations ul {
+        padding-left: 20px;
+      }
+
+      .recommendations ul li::before {
+        content: "🌿";
+        margin-right: 8px;
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .container {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>🧘 Self Nadi Pariksha</h2>
+      <p>Analyze your pulse and get personalized Ayurvedic guidance.</p>
+
+      <div class="instructions">
+        <h3>How to Perform Self Nadi Pariksha:</h3>
+        <ul>
+          <li>Sit in a relaxed position and stay calm for a few minutes.</li>
+          <li>Place three fingers on your wrist to feel the pulse.</li>
+          <li>Press gently to detect the rhythm.</li>
+          <li>Count the beats for 15 seconds and multiply by 4 to get BPM.</li>
+          <li>Enter your BPM and gender below to analyze your Nadi type.</li>
+        </ul>
+      </div>
+
+      <label for="gender">Select Your Gender:</label>
+      <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="pulse">Enter Your Pulse Rate (BPM):</label>
+      <input type="number" id="pulse" placeholder="e.g., 75" />
+      <button onclick="analyzePulse()">Analyze</button>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function analyzePulse() {
+        let pulseRate = parseInt(document.getElementById("pulse").value);
+        let gender = document.getElementById("gender").value;
+        let resultDiv = document.getElementById("result");
+        let result = "";
+
+        if (!pulseRate || pulseRate < 40 || pulseRate > 180) {
+          result = "⚠️ Please enter a valid pulse rate between 40 and 180 BPM.";
+        } else {
+          let adjustedPulseRate =
+            gender === "female" ? pulseRate - 5 : pulseRate;
+
+          if (adjustedPulseRate >= 80) {
+            result = `<b>Vata Dosha</b> - You may experience anxiety, dryness, or cold hands.
+                    <div class='recommendations'>
+                        <h4>🌱 Ayurvedic Recommendations:</h4>
+                        <ul>
+                            <li>Eat warm, oily foods like soups, nuts, ghee, and root vegetables.</li>
+                            <li>Avoid raw foods and excessive caffeine.</li>
+                            <li>Practice yoga poses like Balasana (Child’s Pose) and Tadasana.</li>
+                        </ul>
+                    </div>`;
+          } else if (adjustedPulseRate >= 70) {
+            result = `<b>Pitta Dosha</b> - You may have good digestion but could experience acidity.
+                    <div class='recommendations'>
+                        <h4>🌱 Ayurvedic Recommendations:</h4>
+                        <ul>
+                            <li>Eat cooling foods like cucumber, melons, coconut water, and leafy greens.</li>
+                            <li>Avoid spicy and fried foods.</li>
+                            <li>Practice calming yoga like Shavasana and Moon Salutations.</li>
+                        </ul>
+                    </div>`;
+          } else {
+            result = `<b>Kapha Dosha</b> - You may have a strong immune system but could feel sluggish.
+                    <div class='recommendations'>
+                        <h4>🌱 Ayurvedic Recommendations:</h4>
+                        <ul>
+                            <li>Consume light, warm foods with spices like ginger, turmeric, and pepper.</li>
+                            <li>Avoid dairy and heavy foods.</li>
+                            <li>Practice active yoga like Surya Namaskar and Warrior Pose.</li>
+                        </ul>
+                    </div>`;
+          }
+        }
+
+        resultDiv.innerHTML = result;
+        resultDiv.style.display = "block";
+      }
+    </script>
+  </body>
+</html>
